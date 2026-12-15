@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-evals"
+version = "0.1.0"
+description = "Statistical evaluation framework for LLMs: repeated runs, Wilson confidence intervals, latency and cost."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "María Udrea" }]
+keywords = ["llm", "evaluation", "prompt-engineering", "statistics", "benchmarking"]
+
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "sqlalchemy>=2.0",
+    "typer[all]>=0.12",
+    "rich>=13.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "scipy>=1.11",
+    "numpy>=1.24",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.34"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+all = ["llm-evals[anthropic,dev]"]
+
+[project.scripts]
+llm-evals = "llm_evals.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["llm_evals*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::pytest.PytestCollectionWarning",
+]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true

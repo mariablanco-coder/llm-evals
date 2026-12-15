@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Comparativa Haiku vs Sonnet vs Opus</title>
+<style>
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 40px;
+    margin: 0;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 6px 0;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #7d8590;
+    margin: 0 0 28px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #161b22;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  th {
+    background: #21262d;
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7d8590;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid #30363d;
+  }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td {
+    padding: 16px 18px;
+    font-size: 15px;
+    border-bottom: 1px solid #21262d;
+  }
+  tr:last-child td { border-bottom: none; }
+  .model { font-weight: 600; color: #e6edf3; }
+  .haiku { color: #7ee787; }
+  .sonnet { color: #79c0ff; }
+  .opus { color: #ffa657; }
+  .success { color: #7ee787; font-weight: 500; }
+  .ci { font-size: 12px; color: #7d8590; margin-top: 3px; }
+  .multiplier { font-weight: 600; }
+  .m-1 { color: #7ee787; }
+  .m-3 { color: #e6edf3; }
+  .m-13 { color: #f85149; }
+  .footer {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #7d8590;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Claude Haiku vs Sonnet vs Opus</h1>
+    <p class="subtitle">Suite: 5 prompts SQL &middot; 5 repeticiones por caso &middot; n=25 por modelo</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Modelo</th>
+          <th class="num">Aciertos</th>
+          <th class="num">Latencia media</th>
+          <th class="num">Coste 25 llamadas</th>
+          <th class="num">Coste relativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="model haiku">Claude Haiku 4.5</td>
+          <td class="num">
+            <div class="success">25 / 25 (100%)</div>
+            <div class="ci">CI 95% [86.7%, 100%]</div>
+          </td>
+          <td class="num">1&thinsp;187 ms</td>
+          <td class="num">$0.007</td>
+          <td class="num multiplier m-1">1&times;</td>
+        </tr>
+        <tr>
+          <td class="model sonnet">Claude Sonnet 4.5</td>
+          <td class="num">
+            <div class="success">25 / 25 (100%)</div>
+            <div class="ci">CI 95% [86.7%, 100%]</div>
+          </td>
+          <td class="num">2&thinsp;366 ms</td>
+          <td class="num">$0.025</td>
+          <td class="num multiplier m-3">3.6&times;</td>
+        </tr>
+        <tr>
+          <td class="model opus">Claude Opus 4.5</td>
+          <td class="num">
+            <div class="success">25 / 25 (100%)</div>
+            <div class="ci">CI 95% [86.7%, 100%]</div>
+          </td>
+          <td class="num">1&thinsp;607 ms</td>
+          <td class="num">$0.092</td>
+          <td class="num multiplier m-13">13.2&times;</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="footer">Intervalos de confianza calculados con m&eacute;todo de Wilson</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+name: SQL generation basics
+description: >
+  Suite basica que evalua la capacidad del modelo para generar SQL
+  valido a partir de descripciones en lenguaje natural.
+
+system: >
+  Eres un asistente que devuelve consultas SQL. Devuelve SOLO la SQL,
+  sin explicacion previa ni bloques de codigo Markdown.
+
+cases:
+  - id: select_all_users
+    prompt: Selecciona todos los usuarios de la tabla users.
+    evaluators:
+      - type: regex
+        pattern: '^\s*SELECT\b.*\bFROM\s+users\b'
+        flags: ["IGNORECASE", "DOTALL"]
+
+  - id: count_orders_last_month
+    prompt: Cuantos pedidos hubo el ultimo mes en la tabla orders.
+    evaluators:
+      - type: regex
+        pattern: '^\s*SELECT\b.*\bCOUNT\('
+        flags: ["IGNORECASE", "DOTALL"]
+      - type: contains
+        substring: "orders"
+        case_insensitive: true
+
+  - id: join_customers_orders
+    prompt: Lista los clientes con al menos un pedido. Une customers con orders.
+    evaluators:
+      - type: contains
+        substring: "JOIN"
+        case_insensitive: true
+      - type: contains
+        substring: "customers"
+        case_insensitive: true
+
+  - id: top_5_products_by_revenue
+    prompt: Los 5 productos con mayor ingreso total, ordenados descendente.
+    evaluators:
+      - type: regex
+        pattern: '\bORDER\s+BY\b.*\bDESC\b'
+        flags: ["IGNORECASE", "DOTALL"]
+      - type: contains
+        substring: "LIMIT"
+        case_insensitive: true
+
+  - id: avg_price_by_category
+    prompt: Precio medio por categoria de producto.
+    evaluators:
+      - type: contains
+        substring: "AVG"
+        case_insensitive: true
+      - type: contains
+        substring: "GROUP BY"
+        case_insensitive: true
